@@ -11,6 +11,11 @@
   },
   "packageRules": [
     {
+      "description": "Local database follows production (MySQL 8.4)",
+      "matchDepNames": ["mysql"],
+      "allowedVersions": "<9"
+    },
+    {
       "groupName": "angular",
       "matchDepNames": [
         "@angular-devkit/*",

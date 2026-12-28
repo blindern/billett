@@ -2,9 +2,9 @@
 
 namespace Blindern\UKA\Billett;
 
+use Blindern\UKA\Billett\Helpers\PdfMerger;
 use Blindern\UKA\Billett\Helpers\PdfTicket;
 use Henrist\LaravelApiQuery\ApiQueryInterface;
-use iio\libmergepdf\Merger;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -92,12 +92,7 @@ class Ticket extends Model implements ApiQueryInterface
      */
     public static function generateTicketsPdf(array $tickets)
     {
-        $merger = new Merger();
-        foreach ($tickets as $ticket) {
-            $merger->addRaw($ticket->getPdfData());
-        }
-
-        return $merger->merge();
+        return PdfMerger::merge(array_map(fn ($ticket) => $ticket->getPdfData(), $tickets));
     }
 
     protected $table = 'tickets';
