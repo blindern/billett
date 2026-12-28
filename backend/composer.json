@@ -14,9 +14,8 @@
     "require": {
         "php": "8.5.*",
         "dompdf/dompdf": "^3",
-        "guzzlehttp/guzzle": "7.17.0",
+        "guzzlehttp/guzzle": "7.19.1",
         "henrist/laravel-api-query": "dev-master",
-        "iio/libmergepdf": "4.0.4",
         "intervention/image-laravel": "^4.0",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
@@ -27,7 +26,9 @@
         "open-telemetry/opentelemetry-auto-guzzle": "1.5.0",
         "open-telemetry/opentelemetry-auto-laravel": "1.10.0",
         "open-telemetry/opentelemetry-auto-pdo": "0.6.0",
-        "open-telemetry/sdk": "1.18.0"
+        "open-telemetry/sdk": "1.18.0",
+        "setasign/fpdf": "^1.8",
+        "setasign/fpdi": "^2.6"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -81,6 +82,16 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-8t27-w1tz-x58n": {
+                        "on-audit": false,
+                        "reason": "Fixed in xmlseclibs 5.0.3; remove when onelogin/php-saml allows it"
+                    }
+                }
+            }
         }
     },
     "minimum-stability": "stable",
