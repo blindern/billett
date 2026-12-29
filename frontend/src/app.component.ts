@@ -12,11 +12,13 @@ import {
 import { filter, map } from "rxjs"
 import { AuthService } from "./auth/auth.service"
 import { ActiveForDirective } from "./common/active-for.directive"
+import { IconComponent } from "./common/icon.component"
 import { ToastContainerComponent } from "./common/toast-container.component"
 
 @Component({
   selector: "billett-app",
   imports: [
+    IconComponent,
     RouterOutlet,
     RouterLink,
     ActiveForDirective,

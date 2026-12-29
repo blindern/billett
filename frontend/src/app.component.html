@@ -8,19 +8,19 @@
 }
 
 <div class="container" [class.noadmin]="!isAdminPage()">
-  <header class="header navbar">
-    <h3 class="navbar-left">
+  <header class="header">
+    <h3>
       <a routerLink="/" class="text-muted"> <img src="/assets/graphics/uka_gul_pikto.gif" alt="" />UKA på Blindern </a>
     </h3>
-    <ul class="nav nav-pills navbar-right">
+    <ul>
       <li [billettActiveFor]="['/', '/eventgroup/*', '/event/*']">
-        <a routerLink="/eventgroup/10"><span class="glyphicon glyphicon-list"></span> Arrangementer</a>
+        <a routerLink="/eventgroup/10"><billett-icon name="list" /> Arrangementer</a>
       </li>
       <li [billettActiveFor]="['/salgsbetingelser']">
-        <a routerLink="/salgsbetingelser"><span class="glyphicon glyphicon-flash"></span> Salgsbetingelser</a>
+        <a routerLink="/salgsbetingelser"><billett-icon name="flash" /> Salgsbetingelser</a>
       </li>
       <li [billettActiveFor]="['/hjelp']">
-        <a routerLink="/hjelp"><span class="glyphicon glyphicon-question-sign"></span> Hjelp</a>
+        <a routerLink="/hjelp"><billett-icon name="question-sign" /> Hjelp</a>
       </li>
     </ul>
   </header>

@@ -18,6 +18,7 @@ import { ApiTicketgroup } from "../../apitypes"
 import { AuthService } from "../../auth/auth.service"
 import { toastErrorHandler } from "../../common/errors"
 import { FormatdatePipe } from "../../common/formatdate.pipe"
+import { IconComponent } from "../../common/icon.component"
 import { MarkdownComponent } from "../../common/markdown.component"
 import { ObservableType } from "../../common/observable"
 import { PagePropertyComponent } from "../../common/page-property.component"
@@ -44,6 +45,7 @@ declare global {
 @Component({
   selector: "billett-guest-event",
   imports: [
+    IconComponent,
     FormatdatePipe,
     RouterLink,
     PricePipe,
@@ -54,7 +56,7 @@ declare global {
     PageStatesComponent,
   ],
   templateUrl: "./event.component.html",
-  styleUrl: "./event.component.scss",
+  styleUrl: "./event.component.css",
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class GuestEventComponent implements OnInit {

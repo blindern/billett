@@ -1,5 +1,3 @@
-@import "../../common/vars";
-
 dl {
   margin: 0;
 }
@@ -20,7 +18,7 @@ dl {
     background-color: transparent;
   }
   tbody > tr:nth-child(even) {
-    background-color: $table-bg-accent;
+    background-color: var(--stripe);
   }
   tbody > tr.no-office {
     background: hsl(55, 43%, 90%);
@@ -57,12 +55,12 @@ dl {
 
   .price-fee {
     display: block;
-    color: $gray-light;
+    color: var(--text-muted);
     font-size: 75%;
   }
 
   .ticket-text {
-    color: $gray-light;
+    color: var(--text-muted);
     font-size: 75%;
   }
 

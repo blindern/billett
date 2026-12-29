@@ -41,7 +41,7 @@ class Accum {
     FormatdatePipe,
   ],
   templateUrl: "./admin-eventgroup-sold-tickets-stats.component.html",
-  styleUrl: "./admin-eventgroup-sold-tickets-stats.component.scss",
+  styleUrl: "./admin-eventgroup-sold-tickets-stats.component.css",
 })
 export class AdminEventgroupSoldTicketsStatsComponent {
   private adminEventgroupService = inject(AdminEventgroupService)

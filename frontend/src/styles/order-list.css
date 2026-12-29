@@ -1,5 +1,3 @@
-@import "../../common/vars";
-
 .order-list-table,
 .ticket-list-table {
   tr.invalid {
@@ -7,7 +5,7 @@
     color: red;
   }
 
-  // order sum
+  /* order sum */
   th:nth-child(3),
   td:nth-child(3) {
     text-align: right;
@@ -24,12 +22,12 @@
 
   .is_admin {
     font-size: 80%;
-    background: $gray-lighter;
+    background: var(--border-light);
     padding: 1px;
     border-radius: 3px;
   }
 
-  // tickets list
+  /* tickets list */
   ul {
     margin: 0;
 

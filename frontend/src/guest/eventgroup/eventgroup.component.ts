@@ -23,7 +23,7 @@ import { GuestEventlistItemComponent } from "./eventlist-item.component"
     KeyValuePipe,
   ],
   templateUrl: "./eventgroup.component.html",
-  styleUrl: "./eventgroup.component.scss",
+  styleUrl: "./eventgroup.component.css",
 })
 export class GuestEventgroupComponent {
   private eventgroupService = inject(EventgroupService)

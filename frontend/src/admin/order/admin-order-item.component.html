@@ -3,6 +3,12 @@
     margin: 0;
   }
 
+  @media (min-width: 992px) {
+    .stacked-divider {
+      display: none;
+    }
+  }
+
   .tickets {
     td {
       vertical-align: middle;
@@ -295,11 +301,11 @@
                   <td>
                     @if (ticket.is_valid && !ticket.is_revoked) {
                       <a class="btn btn-default btn-xs" [href]="api('ticket/' + ticket.id + '/pdf')" target="_blank">
-                        <span class="glyphicon glyphicon-eye-open" title="Last ned PDF"></span>
+                        <billett-icon name="eye-open" title="Last ned PDF" />
                       </a>
                     }
                     <button class="btn btn-default btn-xs" type="button" (click)="printTicket(ticket)">
-                      <span class="glyphicon glyphicon-print" title="Skriv ut billett"></span>
+                      <billett-icon name="print" title="Skriv ut billett" />
                     </button>
                   </td>
                   <td>{{ ticket.id }}</td>
@@ -342,7 +348,7 @@
                         (click)="revokeTicket(ticket)"
                         title="Tilbaketrekk billett"
                       >
-                        <i class="glyphicon glyphicon-remove"></i>
+                        <billett-icon name="remove" />
                       </button>
                     }
                     @if (!ticket.is_valid && order.is_valid) {
@@ -352,7 +358,7 @@
                         (click)="validateTicket(ticket)"
                         title="Godkjenn reservasjon"
                       >
-                        <i class="glyphicon glyphicon-plus"></i>
+                        <billett-icon name="plus" />
                       </button>
                     }
                     @if (!ticket.is_valid) {
@@ -362,7 +368,7 @@
                         (click)="deleteTicket(ticket)"
                         title="Slett reservasjon"
                       >
-                        <i class="glyphicon glyphicon-remove"></i>
+                        <billett-icon name="remove" />
                       </button>
                     }
                   </td>
@@ -386,7 +392,7 @@
       </div>
 
       <div class="col-md-5">
-        <hr class="visible-xs-block visible-sm-block" />
+        <hr class="stacked-divider" />
 
         <h2>
           Transaksjoner

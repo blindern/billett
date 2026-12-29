@@ -11,7 +11,6 @@
     "@angular/forms": "^22.0.0",
     "@angular/platform-browser": "^22.0.0",
     "@angular/router": "^22.0.0",
-    "bootstrap-sass": "^3.4.3",
     "dompurify": "^3.2.7",
     "marked": "^18.0.0",
     "mathjs": "15.3.0",

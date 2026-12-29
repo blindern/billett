@@ -1,5 +1,3 @@
-@import "../../common/vars";
-
 .isLoading {
   opacity: 0.4;
 }
@@ -47,6 +45,6 @@
 }
 
 .checkin-time {
-  color: $gray-light;
-  font-size: $font-size-small;
+  color: var(--text-muted);
+  font-size: 12px;
 }

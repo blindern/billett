@@ -22,7 +22,7 @@
       </div>
       <div class="col-sm-6">
         <button class="btn btn-success" type="button" (click)="submit()" [disabled]="count() === 0">
-          <i class="glyphicon glyphicon-plus"></i> Legg til billetter
+          <billett-icon name="plus" /> Legg til billetter
         </button>
         <button class="btn btn-link" type="button" (click)="cancel()">Avbryt</button>
       </div>
@@ -101,7 +101,7 @@
                     </span>
 
                     <button class="btn btn-primary btn-sm" type="button" (click)="changeTicketgroupNum(ticketgroup, 1)">
-                      <span class="glyphicon glyphicon-plus"></span>
+                      <billett-icon name="plus" />
                     </button>
                     <button
                       class="btn btn-primary btn-sm"
@@ -109,7 +109,7 @@
                       (click)="changeTicketgroupNum(ticketgroup, -1)"
                       [disabled]="getNum(ticketgroup) <= 0"
                     >
-                      <span class="glyphicon glyphicon-minus"></span>
+                      <billett-icon name="minus" />
                     </button>
                   </td>
                 </tr>

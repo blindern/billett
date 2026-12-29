@@ -13,17 +13,8 @@
       }
     }
 
-    .dl-horizontal dt {
-      float: left;
-      width: 190px;
-      clear: left;
-      text-align: right;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .dl-horizontal dd {
-      margin-left: 210px;
+    .dl-horizontal {
+      grid-template-columns: 190px minmax(0, 1fr);
     }
   }
 

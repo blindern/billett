@@ -8,6 +8,7 @@ import { finalize } from "rxjs"
 import { ApiTicketAdmin, ApiTicketgroupAdmin } from "../../apitypes"
 import { getErrorText, toastErrorHandler } from "../../common/errors"
 import { FormatdatePipe } from "../../common/formatdate.pipe"
+import { IconComponent } from "../../common/icon.component"
 import { PricePipe } from "../../common/price.pipe"
 import { ToastService } from "../../common/toast.service"
 import {
@@ -25,9 +26,16 @@ export type AdminTicketgroupAddToOrderModalResult = ApiTicketAdmin[]
 
 @Component({
   selector: "billett-admin-ticketgroup-add-to-order-modal",
-  imports: [FormsModule, PricePipe, NgClass, RouterLink, FormatdatePipe],
+  imports: [
+    IconComponent,
+    FormsModule,
+    PricePipe,
+    NgClass,
+    RouterLink,
+    FormatdatePipe,
+  ],
   templateUrl: "./admin-ticketgroup-add-to-order-modal.component.html",
-  styleUrl: "./admin-ticketgroup-add-to-order-modal.component.scss",
+  styleUrl: "./admin-ticketgroup-add-to-order-modal.component.css",
 })
 export class AdminTicketgroupAddToOrderModal {
   static open(dialog: Dialog, data: AdminTicketgroupAddToOrderModalInput) {

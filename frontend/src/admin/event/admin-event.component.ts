@@ -9,6 +9,7 @@ import { api } from "../../api"
 import { ApiTicketgroupAdmin } from "../../apitypes"
 import { toastErrorHandler } from "../../common/errors"
 import { FormatdatePipe } from "../../common/formatdate.pipe"
+import { IconComponent } from "../../common/icon.component"
 import { MarkdownComponent } from "../../common/markdown.component"
 import { PagePropertyComponent } from "../../common/page-property.component"
 import { PageStatesComponent } from "../../common/page-states.component"
@@ -21,6 +22,7 @@ import { AdminEventService } from "./admin-event.service"
 @Component({
   selector: "billett-admin-event",
   imports: [
+    IconComponent,
     FormsModule,
     PageStatesComponent,
     PagePropertyComponent,
@@ -31,7 +33,7 @@ import { AdminEventService } from "./admin-event.service"
     MarkdownComponent,
   ],
   templateUrl: "./admin-event.component.html",
-  styleUrl: "./admin-event.component.scss",
+  styleUrl: "./admin-event.component.css",
 })
 export class AdminEventComponent {
   private adminEventService = inject(AdminEventService)
