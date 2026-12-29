@@ -1,5 +1,3 @@
-@import "../../common/vars";
-
 ul,
 li {
   margin: 0;
@@ -9,19 +7,19 @@ li {
 
 .day {
   margin-top: 30px;
-  @media (min-width: $grid-float-breakpoint) {
+  @media (min-width: 630px) {
     margin-top: 40px;
   }
 }
 .header {
   margin: 0 0 10px 0;
   padding: 0 0 5px 0;
-  border-bottom: 2px solid $hr-border;
-  @media (min-width: $grid-float-breakpoint) {
+  border-bottom: 2px solid var(--border-light);
+  @media (min-width: 630px) {
     font-size: 120%;
   }
   a {
-    color: $text-color;
+    color: var(--text);
   }
   .date {
     float: right;

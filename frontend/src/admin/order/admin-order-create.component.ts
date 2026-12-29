@@ -24,6 +24,7 @@ import {
 } from "../../apitypes"
 import { getValidationError, toastErrorHandler } from "../../common/errors"
 import { FormatdatePipe } from "../../common/formatdate.pipe"
+import { IconComponent } from "../../common/icon.component"
 import { PagePropertyComponent } from "../../common/page-property.component"
 import { PageStatesComponent } from "../../common/page-states.component"
 import { PricePipe } from "../../common/price.pipe"
@@ -47,6 +48,7 @@ type OrderDraft = Partial<ApiOrderAdmin> & {
 @Component({
   selector: "billett-admin-order-create",
   imports: [
+    IconComponent,
     PageStatesComponent,
     RouterLink,
     PagePropertyComponent,

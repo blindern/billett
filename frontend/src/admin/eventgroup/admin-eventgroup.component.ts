@@ -6,6 +6,7 @@ import { RouterLink } from "@angular/router"
 import { ApiEventAdmin } from "../../apitypes"
 import { toastErrorHandler } from "../../common/errors"
 import { FormatdatePipe } from "../../common/formatdate.pipe"
+import { IconComponent } from "../../common/icon.component"
 import moment from "../../common/moment"
 import { PagePropertyComponent } from "../../common/page-property.component"
 import { PageStatesComponent } from "../../common/page-states.component"
@@ -20,6 +21,7 @@ import {
 @Component({
   selector: "billett-admin-eventgroup",
   imports: [
+    IconComponent,
     PagePropertyComponent,
     RouterLink,
     FormsModule,
@@ -30,7 +32,7 @@ import {
     PageStatesComponent,
   ],
   templateUrl: "./admin-eventgroup.component.html",
-  styleUrl: "./admin-eventgroup.component.scss",
+  styleUrl: "./admin-eventgroup.component.css",
 })
 export class AdminEventgroupComponent {
   private adminEventgroupService = inject(AdminEventgroupService)

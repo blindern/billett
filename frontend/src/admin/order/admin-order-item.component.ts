@@ -9,6 +9,7 @@ import { api } from "../../api"
 import { ApiTicketAdmin, ApiTicketgroupAdmin } from "../../apitypes"
 import { getValidationError, toastErrorHandler } from "../../common/errors"
 import { FormatdatePipe } from "../../common/formatdate.pipe"
+import { IconComponent } from "../../common/icon.component"
 import { MarkdownComponent } from "../../common/markdown.component"
 import { PagePropertyComponent } from "../../common/page-property.component"
 import { PageStatesComponent } from "../../common/page-states.component"
@@ -30,6 +31,7 @@ import { AdminOrderGetData, AdminOrderService } from "./admin-order.service"
 @Component({
   selector: "billett-admin-order-item",
   imports: [
+    IconComponent,
     PageStatesComponent,
     PagePropertyComponent,
     RouterLink,

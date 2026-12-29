@@ -70,7 +70,7 @@ test.describe("render", { tag: "@render" }, () => {
 
     test("event purchase reaches receipt", async ({ page }) => {
       await page.goto("/event/1")
-      await page.locator(".ticketgroup button:has(.glyphicon-plus)").click()
+      await page.locator(".ticketgroup button:has(billett-icon[name=plus])").click()
 
       await expect(page.locator(".ticketgroup .value")).toHaveText("1")
       await expect(page.getByText("Totalt å betale")).toBeVisible()
@@ -181,7 +181,7 @@ test.describe("render", { tag: "@render" }, () => {
 
       const heading = page.getByRole("heading", { name: "Tilordne billetter til ordre" })
       await expect(heading).toBeVisible()
-      await page.locator("tr:has-text('Ordinær') button:has(.glyphicon-plus)").click()
+      await page.locator("tr:has-text('Ordinær') button:has(billett-icon[name=plus])").click()
       await expect(page.locator(".modal-body dd").first()).toHaveText("1")
 
       await page.getByRole("button", { name: "Legg til billetter" }).click()
@@ -193,7 +193,7 @@ test.describe("render", { tag: "@render" }, () => {
 
       const modalHeading = page.getByRole("heading", { name: "Tilordne billetter til ordre" })
       await expect(modalHeading).toBeVisible()
-      await page.locator("tr:has-text('Ordinær') button:has(.glyphicon-plus)").click()
+      await page.locator("tr:has-text('Ordinær') button:has(billett-icon[name=plus])").click()
       await page.getByRole("button", { name: "Legg til billetter" }).click()
       await expect(modalHeading).toBeHidden()
 
@@ -259,7 +259,7 @@ test.describe("render", { tag: "@render" }, () => {
       )
       await page.goto("/a/order/1")
       await page.getByRole("button", { name: "Tilorde nye billetter" }).click()
-      await page.locator("tr:has-text('Ordinær') button:has(.glyphicon-plus)").click()
+      await page.locator("tr:has-text('Ordinær') button:has(billett-icon[name=plus])").click()
       await page.getByRole("button", { name: "Legg til billetter" }).click()
 
       await expect(page.getByText("Feil oppsto ved registrering av billetter")).toBeVisible()
@@ -273,7 +273,7 @@ test.describe("render", { tag: "@render" }, () => {
           : route.fallback(),
       )
       await page.goto("/a/order/new/1")
-      await page.locator("tr:has-text('Ordinær') button:has(.glyphicon-plus)").click()
+      await page.locator("tr:has-text('Ordinær') button:has(billett-icon[name=plus])").click()
       await page.getByRole("button", { name: "Legg til billetter" }).click()
 
       await expect(page.getByText("Feil oppsto ved opprettelse av ordre")).toBeVisible()

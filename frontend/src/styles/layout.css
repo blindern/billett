@@ -1,0 +1,280 @@
+.container {
+  display: flow-root;
+  max-width: 1200px;
+  padding: 0 15px;
+  margin: 0 auto;
+
+  @media (min-width: 730px) {
+    &.noadmin {
+      max-width: 730px;
+    }
+  }
+}
+
+header.header {
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border-light);
+
+  h3 {
+    padding-bottom: 9px;
+    margin: 0;
+    line-height: 40px;
+
+    img {
+      height: 27px;
+      margin-right: 8px;
+      vertical-align: -4px;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    margin-bottom: 9px;
+
+    + li {
+      margin-left: 2px;
+    }
+
+    a {
+      display: block;
+      padding: 5px 8px;
+      font-size: 90%;
+      border-radius: 4px;
+
+      &:hover,
+      &:focus {
+        text-decoration: none;
+        background-color: var(--border-light);
+      }
+    }
+
+    &.active a {
+      color: #fff;
+      background-color: var(--link);
+    }
+  }
+
+  billett-icon {
+    display: none;
+  }
+
+  @media (min-width: 630px) {
+    display: flex;
+    flex-wrap: wrap;
+    border-radius: 4px;
+
+    ul {
+      margin-right: -15px;
+      margin-left: auto;
+    }
+
+    li a {
+      padding: 10px 15px;
+      font-size: 100%;
+    }
+
+    billett-icon {
+      display: inline-block;
+    }
+  }
+}
+
+.page-header {
+  padding-bottom: 9px;
+  margin: 30px 0 20px;
+  border-bottom: 1px solid var(--border-light);
+
+  /* Avoid issues when buttons end up on multiple rows, e.g. on mobile */
+  &::after {
+    display: table;
+    clear: both;
+    content: "";
+  }
+
+  /* Link back to the eventgroup */
+  .eventgroup {
+    display: block;
+    font-size: 14px;
+
+    a {
+      color: #888;
+      text-transform: uppercase;
+    }
+  }
+}
+
+footer {
+  padding-top: 19px;
+  margin-top: 20px;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px solid #e5e5e5;
+
+  ul {
+    list-style: none;
+  }
+
+  li {
+    margin: 0 19px 5px 0;
+    vertical-align: middle;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    @media (min-width: 630px) {
+      display: inline-block;
+
+      &:not(:last-child)::after {
+        display: inline-block;
+        padding-left: 19px;
+        color: #e5e5e5;
+        content: "|";
+      }
+    }
+  }
+}
+
+/* 12-column grid: col-sm-* applies from 630px and col-md-* from 992px */
+.row,
+.form-horizontal .form-group {
+  display: flow-root;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+[class*="col-"] {
+  position: relative;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.col-xs-6 {
+  float: left;
+  width: 50%;
+}
+
+@media (min-width: 630px) {
+  [class*="col-sm-"] {
+    float: left;
+  }
+
+  .col-sm-2 {
+    width: calc(100% * 2 / 12);
+  }
+
+  .col-sm-3 {
+    width: calc(100% * 3 / 12);
+  }
+
+  .col-sm-4 {
+    width: calc(100% * 4 / 12);
+  }
+
+  .col-sm-5 {
+    width: calc(100% * 5 / 12);
+  }
+
+  .col-sm-6 {
+    width: calc(100% * 6 / 12);
+  }
+
+  .col-sm-7 {
+    width: calc(100% * 7 / 12);
+  }
+
+  .col-sm-8 {
+    width: calc(100% * 8 / 12);
+  }
+
+  .col-sm-9 {
+    width: calc(100% * 9 / 12);
+  }
+
+  .col-sm-offset-2 {
+    margin-left: calc(100% * 2 / 12);
+  }
+
+  .col-sm-offset-3 {
+    margin-left: calc(100% * 3 / 12);
+  }
+
+  .col-sm-offset-4 {
+    margin-left: calc(100% * 4 / 12);
+  }
+}
+
+@media (min-width: 992px) {
+  [class*="col-md-"] {
+    float: left;
+  }
+
+  .col-md-3 {
+    width: calc(100% * 3 / 12);
+  }
+
+  .col-md-5 {
+    width: calc(100% * 5 / 12);
+  }
+
+  .col-md-6 {
+    width: calc(100% * 6 / 12);
+  }
+
+  .col-md-7 {
+    width: calc(100% * 7 / 12);
+  }
+}
+
+/* development page */
+.dev-page {
+  margin-top: 30px;
+}
+
+.dev-page-bar {
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 5px;
+  color: #fff;
+  text-align: center;
+  background: #333;
+  opacity: 0.8;
+
+  span {
+    display: none;
+  }
+
+  @media (min-width: 600px) {
+    span {
+      display: inline;
+    }
+  }
+}
+
+/* page inside an iframe */
+.isInIframe {
+  margin-top: 0;
+  background: none;
+
+  .dev-page-bar,
+  header.header,
+  .page-header,
+  footer {
+    display: none;
+  }
+
+  .container {
+    padding: 0;
+  }
+}

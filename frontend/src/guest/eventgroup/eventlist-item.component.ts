@@ -32,7 +32,7 @@ class CategoryColors {
   selector: "billett-eventlist-item",
   imports: [FormatdatePipe, RouterLink, NgClass, LowerCasePipe],
   templateUrl: "./eventlist-item.component.html",
-  styleUrl: "./eventlist-item.component.scss",
+  styleUrl: "./eventlist-item.component.css",
 })
 export class GuestEventlistItemComponent {
   private categoryColors = inject(CategoryColors)

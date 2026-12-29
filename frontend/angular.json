@@ -7,7 +7,7 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "css"
         }
       },
       "root": "",
@@ -26,7 +26,6 @@
             "index": "src/index.html",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
@@ -34,7 +33,7 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles/index.css"
             ],
             "scripts": [],
             "statsJson": true

@@ -1,0 +1,236 @@
+:root {
+  --text: #333;
+  --text-muted: #777;
+  --link: #337ab7;
+  --link-hover: #23527c;
+  --border: #ddd;
+  --border-light: #eee;
+  --stripe: #f9f9f9;
+
+  --success-text: #3c763d;
+  --success-bg: #dff0d8;
+  --success-border: #d6e9c6;
+  --info-text: #31708f;
+  --info-bg: #d9edf7;
+  --info-border: #bce8f1;
+  --warning-text: #8a6d3b;
+  --warning-bg: #fcf8e3;
+  --warning-border: #faebcc;
+  --danger-text: #a94442;
+  --danger-bg: #f2dede;
+  --danger-border: #ebccd1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* The external Vipps button is sized in rem, so changing this resizes it. */
+  font-size: 10px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 15px 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.428571429;
+  color: var(--text);
+  background-color: #fff;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: var(--link-hover);
+    text-decoration: underline;
+  }
+}
+
+a,
+.btn,
+input[type="checkbox"],
+input[type="file"] {
+  &:focus {
+    outline: 5px auto -webkit-focus-ring-color;
+    outline-offset: -2px;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 10px 0;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 20px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+h4 {
+  font-size: 14px;
+}
+
+h5,
+h6 {
+  font-size: 12px;
+}
+
+@media (min-width: 630px) {
+  h1 {
+    font-size: 35px;
+  }
+
+  h2 {
+    font-size: 29px;
+  }
+
+  h3 {
+    font-size: 23px;
+  }
+
+  h4 {
+    font-size: 17px;
+  }
+
+  h5 {
+    font-size: 13px;
+  }
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 10px;
+}
+
+:is(ul, ol) :is(ul, ol) {
+  margin-bottom: 0;
+}
+
+dl {
+  margin: 0 0 20px;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin-left: 0;
+}
+
+blockquote {
+  padding: 10px 20px;
+  margin: 0 0 20px;
+  font-size: 17.5px;
+  border-left: 5px solid var(--border-light);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+code,
+pre {
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+code {
+  padding: 2px 4px;
+  font-size: 90%;
+  color: #c7254e;
+  background-color: #f9f2f4;
+  border-radius: 4px;
+}
+
+pre {
+  padding: 9.5px;
+  margin: 0 0 10px;
+  overflow: auto;
+  font-size: 13px;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+
+  code {
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    white-space: pre-wrap;
+    background-color: transparent;
+  }
+}
+
+hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--border-light);
+}
+
+img {
+  vertical-align: middle;
+}
+
+abbr[title] {
+  cursor: help;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0;
+}
+
+th {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.pull-right {
+  float: right;
+}

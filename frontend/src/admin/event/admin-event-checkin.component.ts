@@ -52,7 +52,7 @@ const searchinputInit = {
     PaginationComponent,
   ],
   templateUrl: "./admin-event-checkin.component.html",
-  styleUrl: "./admin-event-checkin.component.scss",
+  styleUrl: "./admin-event-checkin.component.css",
 })
 export class AdminEventCheckinComponent {
   private adminEventService = inject(AdminEventService)

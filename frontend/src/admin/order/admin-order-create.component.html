@@ -194,10 +194,10 @@
                     [disabled]="ticketgroupsWorking().includes(group.ticketgroup.id)"
                   >
                     @if (!ticketgroupsWorking().includes(group.ticketgroup.id)) {
-                      <i class="glyphicon glyphicon-remove"></i>
+                      <billett-icon name="remove" />
                     }
                     @if (ticketgroupsWorking().includes(group.ticketgroup.id)) {
-                      <i class="glyphicon glyphicon-cog"></i>
+                      <billett-icon name="cog" />
                     }
                   </button>
                 </td>

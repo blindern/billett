@@ -128,17 +128,13 @@
                 }}
               </td>
               <td class="eventgroup-event-action" (click)="eventTogglePublish(event)">
-                <i class="glyphicon" [ngClass]="event.is_published ? 'glyphicon-ok' : 'glyphicon-remove'"></i>
+                <billett-icon [name]="event.is_published ? 'ok' : 'remove'" />
               </td>
               <td class="eventgroup-event-action" (click)="eventToggleSelling(event)">
-                <i
-                  class="glyphicon"
-                  [ngClass]="{
-                    'event-not-selling': !event.is_selling,
-                    'glyphicon-bullhorn': event.is_selling,
-                    'glyphicon-question-sign': !event.is_selling,
-                  }"
-                ></i>
+                <billett-icon
+                  [name]="event.is_selling ? 'bullhorn' : 'question-sign'"
+                  [class.event-not-selling]="!event.is_selling"
+                />
               </td>
             </tr>
           }

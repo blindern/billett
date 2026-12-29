@@ -1,8 +1,6 @@
-@import "../../common/vars";
-
 .event-time {
   display: block;
-  color: $gray;
+  color: #555;
   font-size: 90%;
 }
 

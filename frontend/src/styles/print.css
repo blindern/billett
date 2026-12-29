@@ -1,0 +1,61 @@
+@page {
+  margin: 1cm;
+  size: A4;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html {
+    width: 1050px;
+  }
+
+  header.header,
+  footer,
+  .hidden-print {
+    display: none;
+  }
+
+  .page-header,
+  .page-header h1 {
+    margin-top: 0;
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /* Hides what a too wide table in the column beside it would print underneath */
+  .table :is(th, td) {
+    background: #fff !important;
+  }
+
+  pre,
+  blockquote,
+  tr,
+  img {
+    break-inside: avoid;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

@@ -87,7 +87,7 @@ Automatic on push to `main`. Database migrations run manually via SSH.
 
 - `/a/*` - Admin interface (lazy-loaded from `src/admin/routes.ts`, `requireAdmin` guard)
 - `/` - Guest/public interface (from `src/app.routes.ts`)
-- Standalone components with `inject()` pattern, Bootstrap 3 SASS
+- Standalone components with `inject()` pattern, plain CSS in `src/styles/` and component `.css` files (no Sass or CSS framework)
 - Zoneless change detection, all components OnPush (Angular 22 default): keep template state in signals; load data with `rxResource` (fields suffixed `Resource`), unwrap in templates with `@let`
 - `frontend/src/apitypes.ts` - TypeScript interfaces for all API responses
 
