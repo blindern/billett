@@ -1,5 +1,8 @@
 FROM php:8.5.12-fpm@sha256:baf3ea13a8207fa18e1011bad1016e8b5e59fc974c6966d0efa6f36a16f875f0
 
+# renovate: datasource=custom.pecl depName=protobuf
+ARG PROTOBUF_VERSION=5.36.2
+
 RUN \
     cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     \
@@ -23,7 +26,7 @@ RUN \
     && pecl install opentelemetry \
     # The plain PECL protobuf archive URL returns a CDN 504; use the download endpoint.
     && curl -fSL --retry 3 --connect-timeout 15 --max-time 120 \
-      'https://pecl.php.net/get/protobuf-5.36.2.tgz?download=1' -o /tmp/protobuf.tgz \
+      "https://pecl.php.net/get/protobuf-${PROTOBUF_VERSION}.tgz?download=1" -o /tmp/protobuf.tgz \
     && pecl install /tmp/protobuf.tgz \
     && rm /tmp/protobuf.tgz \
     && docker-php-ext-enable opentelemetry protobuf \
