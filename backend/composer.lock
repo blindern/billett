@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3588fd62b9ac867c230469377be6aea7",
+    "content-hash": "63bb1be32099932f9820bf709788d555",
     "packages": [
         {
             "name": "brick/math",
@@ -3751,16 +3751,16 @@
         },
         {
             "name": "open-telemetry/opentelemetry-auto-guzzle",
-            "version": "1.5.0",
+            "version": "1.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/contrib-auto-guzzle.git",
-                "reference": "b207e98276b136a6a401907a52ec82c2ca03ee19"
+                "reference": "745ad663fed9aab41b7ea5e2e6ce1826ed893387"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-guzzle/zipball/b207e98276b136a6a401907a52ec82c2ca03ee19",
-                "reference": "b207e98276b136a6a401907a52ec82c2ca03ee19",
+                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-guzzle/zipball/745ad663fed9aab41b7ea5e2e6ce1826ed893387",
+                "reference": "745ad663fed9aab41b7ea5e2e6ce1826ed893387",
                 "shasum": ""
             },
             "require": {
@@ -3784,6 +3784,14 @@
                 "vimeo/psalm": "^6.10.0"
             },
             "type": "library",
+            "extra": {
+                "ci": {
+                    "composer-requires": {
+                        "guzzlehttp/guzzle:^7": "8.1",
+                        "guzzlehttp/guzzle:^8": "8.1"
+                    }
+                }
+            },
             "autoload": {
                 "files": [
                     "_register.php"
@@ -3807,10 +3815,10 @@
                 "tracing"
             ],
             "support": {
-                "source": "https://github.com/opentelemetry-php/contrib-auto-guzzle/tree/1.5.0"
+                "source": "https://github.com/opentelemetry-php/contrib-auto-guzzle/tree/1.5.1"
             },
-            "time": "2026-09-02T12:13:51+00:00",
-            "published-time": "2026-09-22T07:43:34+00:00"
+            "time": "2026-11-28T09:04:03+00:00",
+            "published-time": "2026-11-28T09:13:59+00:00"
         },
         {
             "name": "open-telemetry/opentelemetry-auto-laravel",
