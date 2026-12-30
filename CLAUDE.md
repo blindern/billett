@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Ticket sales system for UKA på Blindern, a Norwegian student festival. Features Vipps Checkout payment integration, PDF ticket generation with barcodes, entrance scanning, and admin management with SAML2 authentication.
 
 **Tech Stack:**
-- Backend: Laravel 12 (PHP 8.5) with MySQL 8.4
+- Backend: Laravel 12 (PHP 8.6) with MySQL 8.4
 - Frontend: Angular 22 (standalone components, zoneless, signals)
 - Payment: Vipps Checkout
 - Auth: SAML2 for admin access (requires `ukabillettadmin` group)
