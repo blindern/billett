@@ -1,7 +1,10 @@
 FROM php:8.6.1-fpm@sha256:cc26e15a96c62e9851b836c8f4ebf275092f6c0ae7205b0b768dbb281396b7e7
 
+# renovate: datasource=custom.pecl depName=opentelemetry
+ARG OPENTELEMETRY_VERSION=1.5.0
+
 # renovate: datasource=custom.pecl depName=protobuf
-ARG PROTOBUF_VERSION=5.36.2
+ARG PROTOBUF_VERSION=5.37.1
 
 RUN \
     cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
@@ -13,6 +16,7 @@ RUN \
       git \
       libfreetype6-dev \
       libjpeg62-turbo-dev \
+      libonig-dev \
       libpng-dev \
       unzip \
       wget \
@@ -20,16 +24,18 @@ RUN \
     \
     # php extensions
     && docker-php-ext-configure gd --with-jpeg \
-    && docker-php-ext-install pdo_mysql gd \
+    && docker-php-ext-install pdo_mysql gd mbstring \
     \
     # opentelemetry extensions
-    && pecl install opentelemetry \
-    # The plain PECL protobuf archive URL returns a CDN 504; use the download endpoint.
-    && curl -fSL --retry 3 --connect-timeout 15 --max-time 120 \
-      "https://pecl.php.net/get/protobuf-${PROTOBUF_VERSION}.tgz?download=1" -o /tmp/protobuf.tgz \
-    && pecl install /tmp/protobuf.tgz \
-    && rm /tmp/protobuf.tgz \
-    && docker-php-ext-enable opentelemetry protobuf \
+    # The plain PECL archive URL returns a CDN 504 for protobuf; use the download endpoint.
+    && for ext in "opentelemetry-${OPENTELEMETRY_VERSION}" "protobuf-${PROTOBUF_VERSION}"; do \
+      curl -fSL --retry 3 --connect-timeout 15 --max-time 120 \
+        "https://pecl.php.net/get/$ext.tgz?download=1" -o /tmp/ext.tgz \
+      && tar -xzf /tmp/ext.tgz -C /tmp \
+      && docker-php-ext-install "/tmp/$ext" \
+      && rm -r /tmp/ext.tgz "/tmp/$ext" \
+      || exit 1; \
+    done \
     \
     # set up composer
     && EXPECTED_SIGNATURE=$(wget -q -O - https://composer.github.io/installer.sig) \
