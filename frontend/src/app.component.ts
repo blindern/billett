@@ -33,6 +33,8 @@ export class AppComponent {
   private router = inject(Router)
   private dialog = inject(Dialog)
 
+  year = new Date().getFullYear()
+
   loggedInButNoAccess = toSignal(
     this.authService.authData$.pipe(map((it) => it.logged_in && !it.is_admin)),
     { initialValue: false },
